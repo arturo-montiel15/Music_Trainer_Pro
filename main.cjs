@@ -54,28 +54,22 @@ function getPythonExecutable() {
 
   const localAppData = process.env.LOCALAPPDATA;
   if (process.platform === "win32" && localAppData) {
-    const virtualEnvironmentPython = join(
-      localAppData,
-      "Music Trainer Pro",
-      "stems-venv",
-      "Scripts",
-      "python.exe",
-    );
-    if (existsSync(virtualEnvironmentPython)) {
-      return virtualEnvironmentPython;
+    const appDataDirectory = join(localAppData, "Music Trainer Pro");
+    const pythonExecutables = [
+      join(appDataDirectory, "stems-venv-313", "Scripts", "python.exe"),
+      join(appDataDirectory, "stems-venv", "Scripts", "python.exe"),
+    ];
+    for (const pythonExecutable of pythonExecutables) {
+      if (existsSync(pythonExecutable)) {
+        return pythonExecutable;
+      }
     }
   }
 
   return process.platform === "win32" ? "python.exe" : "python3";
 }
 
-function sendSeparationProgress(sender, progress) {
-  if (!sender.isDestroyed()) {
-    sender.send("audio:separation-progress", progress);
-  }
-}
-
-function runDemucs(filePath, outputDirectory, sender) {
+function getSeparationEnvironment() {
   if (!ffmpegStaticPath || !ffprobeStaticPath) {
     throw new Error("Bundled FFmpeg tools are missing. Reinstall the application dependencies.");
   }
@@ -85,13 +79,24 @@ function runDemucs(filePath, outputDirectory, sender) {
   if (!existsSync(ffmpegPath) || !existsSync(ffprobePath)) {
     throw new Error("Bundled FFmpeg tools were not found. Reinstall the application dependencies.");
   }
+
   const pathEntries = [dirname(ffmpegPath), dirname(ffprobePath), process.env.PATH]
     .filter(Boolean)
     .join(delimiter);
-  const environment = {
+  return {
     ...process.env,
     PATH: pathEntries,
   };
+}
+
+function sendSeparationProgress(sender, progress) {
+  if (!sender.isDestroyed()) {
+    sender.send("audio:separation-progress", progress);
+  }
+}
+
+function runDemucs(filePath, outputDirectory, sender) {
+  const environment = getSeparationEnvironment();
   const pythonExecutable = getPythonExecutable();
   const args = [
     "-m",
@@ -148,7 +153,7 @@ function runDemucs(filePath, outputDirectory, sender) {
 
     child.once("error", (error) => {
       if (error.code === "ENOENT") {
-        reject(new Error("Python was not found. Install Python 3.10 or newer, then run setup-stems.bat."));
+        reject(new Error("Python 3.13 was not found. Install it, then run setup-stems.bat."));
         return;
       }
       reject(error);
@@ -161,12 +166,90 @@ function runDemucs(filePath, outputDirectory, sender) {
       }
 
       if (errorOutput.includes("No module named demucs")) {
-        reject(new Error("Stem separation is not set up. Run setup-stems.bat, then restart the app."));
+        reject(new Error("Demucs is not set up. Run setup-stems.bat, then restart the app."));
         return;
       }
 
       const details = errorOutput.trim().slice(-1200);
       reject(new Error(details || `The separation process exited with code ${code}.`));
+    });
+  });
+}
+
+function runMdxNet(filePath, outputDirectory, sender) {
+  const environment = getSeparationEnvironment();
+  const pythonExecutable = getPythonExecutable();
+  const scriptPath = app.isPackaged
+    ? join(process.resourcesPath, "separate_mdx.py")
+    : join(__dirname, "separate_mdx.py");
+  const modelDirectory = join(app.getPath("userData"), "models");
+  const args = [scriptPath, filePath, outputDirectory, modelDirectory];
+
+  return new Promise((resolve, reject) => {
+    let errorOutput = "";
+    let latestProgress = -1;
+    let child;
+
+    function reportProgress(output) {
+      const percentages = output.match(/(\d{1,3})%/g);
+      if (!percentages) {
+        return;
+      }
+
+      const value = Number(percentages[percentages.length - 1].slice(0, -1));
+      if (value !== latestProgress) {
+        latestProgress = value;
+        sendSeparationProgress(sender, {
+          percent: value,
+          message: `Running MDX-Net with ONNX Runtime · ${value}%`,
+        });
+      }
+    }
+
+    try {
+      child = spawn(pythonExecutable, args, {
+        env: environment,
+        windowsHide: true,
+      });
+    } catch (error) {
+      reject(error);
+      return;
+    }
+
+    child.stdout.on("data", (chunk) => {
+      reportProgress(chunk.toString());
+    });
+
+    child.stderr.on("data", (chunk) => {
+      const output = chunk.toString();
+      errorOutput = `${errorOutput}${output}`.slice(-4000);
+      reportProgress(output);
+    });
+
+    child.once("error", (error) => {
+      if (error.code === "ENOENT") {
+        reject(new Error("Python 3.13 was not found. Run setup-stems.bat and restart the app."));
+        return;
+      }
+      reject(error);
+    });
+
+    child.once("close", (code) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+
+      if (
+        errorOutput.includes("No module named audio_separator")
+        || errorOutput.includes("No module named onnxruntime")
+      ) {
+        reject(new Error("MDX-Net is not set up. Run setup-stems.bat, then restart the app."));
+        return;
+      }
+
+      const details = errorOutput.trim().slice(-1200);
+      reject(new Error(details || `The MDX-Net process exited with code ${code}.`));
     });
   });
 }
@@ -273,6 +356,74 @@ async function separateAudioFile(event, fileId) {
   }
 }
 
+async function compareWithMdxNet(event, fileId) {
+  if (typeof fileId !== "string" || !selectedAudioFiles.has(fileId)) {
+    throw new Error("Choose an audio file before running the MDX-Net comparison.");
+  }
+  if (separationInProgress) {
+    throw new Error("A separation is already in progress.");
+  }
+
+  const filePath = selectedAudioFiles.get(fileId);
+  const trackName = parse(filePath).name.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_");
+  const outputDirectory = join(
+    app.getPath("userData"),
+    "separated",
+    `${trackName}-mdx-${randomUUID()}`,
+  );
+
+  separationInProgress = true;
+  sendSeparationProgress(event.sender, {
+    percent: 0,
+    message: "Preparing MDX-Net on ONNX Runtime. The model downloads on first use.",
+  });
+
+  try {
+    await mkdir(outputDirectory, { recursive: true });
+    await runMdxNet(filePath, outputDirectory, event.sender);
+
+    const outputFiles = (await readdir(outputDirectory))
+      .filter((filename) => extname(filename).toLowerCase() === ".wav")
+      .sort();
+    if (outputFiles.length !== 2) {
+      throw new Error(`MDX-Net should produce two comparison stems; found ${outputFiles.length}.`);
+    }
+
+    const stems = [];
+    for (const filename of outputFiles) {
+      const stemPath = join(outputDirectory, filename);
+      const stemStats = await stat(stemPath);
+      if (!stemStats.isFile()) {
+        throw new Error(`The MDX-Net output ${filename} is not a file.`);
+      }
+
+      const lowerFilename = filename.toLowerCase();
+      const source = lowerFilename.includes("vocal")
+        ? "Vocals"
+        : lowerFilename.includes("instrumental")
+          ? "Instrumental"
+          : parse(filename).name;
+      stems.push({
+        id: `mdx-${source.toLowerCase()}`,
+        name: `MDX-Net ${source}`,
+        size: stemStats.size,
+        url: pathToFileURL(stemPath).href,
+      });
+    }
+
+    sendSeparationProgress(event.sender, {
+      percent: 100,
+      message: "MDX-Net comparison stems are ready. Audio was processed on this device.",
+    });
+    return stems;
+  } catch (error) {
+    await rm(outputDirectory, { recursive: true, force: true });
+    throw error;
+  } finally {
+    separationInProgress = false;
+  }
+}
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1120,
@@ -309,6 +460,7 @@ ipcMain.handle("audio:release-file", (_event, fileId) => {
   selectedAudioFiles.delete(fileId);
 });
 ipcMain.handle("audio:separate", separateAudioFile);
+ipcMain.handle("audio:compare-mdx", compareWithMdxNet);
 
 app.whenReady().then(() => {
   app.setName("Music Trainer Pro");

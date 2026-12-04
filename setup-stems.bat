@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-set "VENV_DIR=%LOCALAPPDATA%\Music Trainer Pro\stems-venv"
+set "VENV_DIR=%LOCALAPPDATA%\Music Trainer Pro\stems-venv-313"
 if not defined LOCALAPPDATA (
   echo LOCALAPPDATA was not found. Run this setup from a Windows user account.
   pause
@@ -10,23 +10,23 @@ if not defined LOCALAPPDATA (
 
 where py.exe >nul 2>nul
 if not errorlevel 1 (
-  py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
+  py -3.13 -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else 1)" >nul 2>nul
   if errorlevel 1 (
-    echo Python 3.10 or newer was not found. Install Python and run this setup again.
+    echo Python 3.13 was not found. Install Python 3.13 and run this setup again.
     pause
     exit /b 1
   )
-  py -3 -m venv "%VENV_DIR%"
+  py -3.13 -m venv "%VENV_DIR%"
 ) else (
   where python.exe >nul 2>nul
   if errorlevel 1 (
-    echo Python 3.10 or newer was not found. Install Python and run this setup again.
+    echo Python 3.13 was not found. Install Python 3.13 and run this setup again.
     pause
     exit /b 1
   )
-  python -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>nul
+  python -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else 1)" >nul 2>nul
   if errorlevel 1 (
-    echo Python 3.10 or newer was not found. Install Python and run this setup again.
+    echo Python 3.13 was not found. Install Python 3.13 and run this setup again.
     pause
     exit /b 1
   )
@@ -53,5 +53,12 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Stem separation is ready. You can now launch Music Trainer Pro.
+"%VENV_DIR%\Scripts\python.exe" -c "from audio_separator.separator import Separator; import demucs, onnxruntime, torch, torchaudio; print('Audio Separator, Demucs, ONNX Runtime, and Torch are ready.')"
+if errorlevel 1 (
+  echo Stem separation verification failed. Run this setup again or check the error above.
+  pause
+  exit /b 1
+)
+
+echo Stem separation is ready. Models download the first time they are used.
 pause

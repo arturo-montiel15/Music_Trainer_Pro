@@ -79,7 +79,10 @@
         <audio id="audio-preview" controls hidden></audio>
         <div class="separation-action" id="separation-action" hidden>
           <button class="separate-button" id="separate-audio" type="button" disabled>
-            Separate into six stems
+            Separate into six stems · Demucs
+          </button>
+          <button class="alternate-separator-button" id="compare-mdx" type="button" disabled>
+            Compare vocals/instrumental · MDX-Net
           </button>
           <progress class="separation-progress" id="separation-progress" max="100" value="0" hidden></progress>
           <p class="separation-status" id="separation-status" role="status" aria-live="polite">
@@ -91,7 +94,7 @@
           <div class="stems-heading">
             <div>
               <p class="step-label">YOUR MIX, YOUR WAY</p>
-              <h2 id="stems-title">Instrument stems</h2>
+              <h2 id="stems-title">Separated audio</h2>
             </div>
             <span class="stem-count" id="stem-count"></span>
           </div>
@@ -102,7 +105,7 @@
             <span class="playback-time" id="playback-duration">0:00</span>
           </div>
           <div class="stems-list" id="stems-list"></div>
-          <p class="stems-note">Guitar and piano are experimental stems and may contain bleed from other instruments.</p>
+          <p class="stems-note">Demucs guitar and piano stems are experimental and may contain bleed. MDX-Net provides vocals and instrumental stems.</p>
         </section>
 
         <p class="upload-status" id="upload-status" role="status" aria-live="polite">
