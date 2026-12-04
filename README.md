@@ -4,7 +4,9 @@ Music Trainer Pro is a cross-platform desktop music-practice app for learners of
 
 ## Current features
 
-The Electron desktop app can open and preview a local audio file, then use Demucs' experimental six-source model to separate vocals, drums, bass, guitar, piano, and other. The six stems can be played together, seeked together, and muted independently. Guitar and piano separation may contain bleed or artifacts. Audio processing runs locally; model data is downloaded the first time separation is run.
+The Electron desktop app can open and preview a local audio file and use Demucs' experimental six-source model to separate vocals, drums, bass, guitar, piano, and other. The six stems can be played together, seeked together, and muted independently. Guitar and piano separation may contain bleed or artifacts.
+
+An alternate MDX-Net model runs locally through ONNX Runtime and produces vocals/instrumental stems for comparison. These are alternate results, not a blend with the six Demucs stems. Models download the first time each is used.
 
 ## Run the desktop app
 
@@ -20,9 +22,9 @@ In Command Prompt, `npm start` works as well.
 
 ## Set up local stem separation
 
-On Windows, run `setup-stems.bat` once to create a per-user Python environment and install the pinned Demucs, PyTorch, and torchaudio packages. This is separate from launching the app and may take some time. The first separation may also download the model weights. For a packaged Windows app, the setup script and requirements file are in its `resources` folder.
+On Windows, install Python 3.13, then run `setup-stems.bat` once to create a per-user environment and install Demucs, Audio Separator, ONNX Runtime, and the pinned PyTorch packages. This is separate from launching the app and may take some time. The first use of each model downloads its weights. For a packaged Windows app, the setup script, requirements file, and MDX helper are in its `resources` folder.
 
-The app requires Python 3.10 or newer for setup. Guitar and piano are experimental stems and may contain bleed or artifacts.
+Python 3.13 is required for the Windows setup. Guitar and piano are experimental Demucs stems and may contain bleed or artifacts.
 
 To package the app for the current operating system:
 
