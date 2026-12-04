@@ -8,9 +8,9 @@ The first feature is an Electron desktop shell with a native audio file picker a
 
 ## Run the desktop app
 
-Install Node.js 20 or newer. On Windows, double-click `start-app.bat`; it installs the locked dependencies if needed and launches the desktop app.
+Install Node.js 20 or newer and install the project dependencies once with `npm.cmd ci`. After that, double-click `start-app.bat` whenever you want to launch the desktop app. The launcher does not install or update anything.
 
-To run it from a terminal:
+To install dependencies or launch from PowerShell:
 
 ```sh
 npm.cmd ci

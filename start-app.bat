@@ -17,13 +17,10 @@ if errorlevel 1 (
 )
 
 if not exist "node_modules\electron\dist\electron.exe" (
-  echo Installing the locked application dependencies...
-  call npm.cmd ci
-  if errorlevel 1 (
-    echo Dependency installation failed.
-    pause
-    exit /b 1
-  )
+  echo Application dependencies are not installed.
+  echo Run npm.cmd ci once from this folder, then launch this file again.
+  pause
+  exit /b 1
 )
 
 call npm.cmd start
