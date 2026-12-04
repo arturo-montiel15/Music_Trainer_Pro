@@ -8,23 +8,27 @@ The first feature is an Electron desktop shell with a native audio file picker a
 
 ## Run the desktop app
 
-Install Node.js 20 or newer, then run:
+Install Node.js 20 or newer. On Windows, double-click `start-app.bat`; it installs the locked dependencies if needed and launches the desktop app.
+
+To run it from a terminal:
 
 ```sh
-npm install
-npm start
+npm.cmd ci
+npm.cmd start
 ```
+
+In Command Prompt, `npm ci` and `npm start` work as well.
 
 To package the app for the current operating system:
 
 ```sh
-npm run package
+npm.cmd run package
 ```
 
 To build a distributable installer:
 
 ```sh
-npm run make
+npm.cmd run make
 ```
 
 Build output is written to `dist/`.
