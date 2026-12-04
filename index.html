@@ -77,6 +77,34 @@
         </div>
 
         <audio id="audio-preview" controls hidden></audio>
+        <div class="separation-action" id="separation-action" hidden>
+          <button class="separate-button" id="separate-audio" type="button" disabled>
+            Separate into six stems
+          </button>
+          <progress class="separation-progress" id="separation-progress" max="100" value="0" hidden></progress>
+          <p class="separation-status" id="separation-status" role="status" aria-live="polite">
+            Separate locally into vocals, drums, bass, guitar, piano, and other.
+          </p>
+        </div>
+
+        <section class="stems-panel" id="stems-panel" aria-labelledby="stems-title" hidden>
+          <div class="stems-heading">
+            <div>
+              <p class="step-label">YOUR MIX, YOUR WAY</p>
+              <h2 id="stems-title">Instrument stems</h2>
+            </div>
+            <span class="stem-count" id="stem-count"></span>
+          </div>
+          <div class="stem-player">
+            <button class="play-stems" id="play-stems" type="button" disabled aria-label="Play all stems">Play</button>
+            <span class="playback-time" id="playback-time">0:00</span>
+            <input id="playback-seek" type="range" min="0" max="1000" value="0" aria-label="Seek through stems" disabled>
+            <span class="playback-time" id="playback-duration">0:00</span>
+          </div>
+          <div class="stems-list" id="stems-list"></div>
+          <p class="stems-note">Guitar and piano are experimental stems and may contain bleed from other instruments.</p>
+        </section>
+
         <p class="upload-status" id="upload-status" role="status" aria-live="polite">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 1.5 14 4v4.4c0 3.1-2.5 5.4-6 6.1-3.5-.7-6-3-6-6.1V4l6-2.5Z" stroke="currentColor" stroke-width="1.3"/>
@@ -86,14 +114,14 @@
         </p>
       </section>
 
-      <section class="next-step" aria-label="Coming next">
+      <section class="next-step" aria-label="About stem separation">
         <span class="next-step-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none">
             <path d="M4 8h2m3 0h11M4 16h8m3 0h5M8 5v6m4 2v6m4-12v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
         </span>
-        <span><strong>Coming next: focus on your instrument</strong><br>Stem separation and guided practice are on the way.</span>
-        <span class="coming-soon">COMING SOON</span>
+        <span><strong>Practice every part of your song</strong><br>Separate vocals, drums, bass, guitar, piano, and other instruments locally.</span>
+        <span class="coming-soon">6 STEMS</span>
       </section>
     </main>
 
