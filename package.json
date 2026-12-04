@@ -1,0 +1,52 @@
+{
+  "name": "music-trainer-pro",
+  "version": "0.1.0",
+  "description": "A desktop app for practicing music with instrument stems",
+  "author": "Arturo Montiel",
+  "main": "main.cjs",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "minimatch@>=7": "11.0.10",
+    "tar": "8.1.2"
+  },
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder --dir",
+    "make": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.musictrainerpro.desktop",
+    "productName": "Music Trainer Pro",
+    "asar": true,
+    "files": [
+      "app.js",
+      "index.html",
+      "main.cjs",
+      "preload.cjs",
+      "styles.css"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "allowScripts": {
+    "electron@45.6.1": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
