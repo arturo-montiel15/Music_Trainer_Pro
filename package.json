@@ -48,6 +48,10 @@
       {
         "from": "requirements-stems.txt",
         "to": "requirements-stems.txt"
+      },
+      {
+        "from": "separate_mdx.py",
+        "to": "separate_mdx.py"
       }
     ],
     "directories": {
