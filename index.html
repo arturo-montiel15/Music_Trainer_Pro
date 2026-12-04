@@ -5,35 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f4f0">
     <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src file: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'"
+    >
+    <meta
       name="description"
       content="Choose a song from your device and get ready to practice with Music Trainer Pro."
     >
     <title>Music Trainer Pro — Practice your part</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    >
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Music Trainer Pro home">
+      <div class="brand" aria-label="Music Trainer Pro">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32" fill="none">
             <path d="M19.7 5.2v15.3a5.2 5.2 0 1 1-2.7-4.6V9l10-2.2v11.2a5.2 5.2 0 1 1-2.7-4.6V3.8L19.7 5.2Z" fill="currentColor"/>
           </svg>
         </span>
         <span class="brand-name">music trainer<span>pro</span></span>
-      </a>
+      </div>
       <div class="topbar-note"><span class="status-dot"></span> Your practice starts here</div>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow"><span class="eyebrow-line"></span> MADE FOR THE MUSIC YOU LOVE</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR DESKTOP PRACTICE SPACE</p>
         <h1 id="page-title">Learn the parts.<br><span>Play the song.</span></h1>
         <p class="intro-copy">
           Bring in a song from your device. Find your sound, focus on your instrument,
@@ -50,23 +48,16 @@
           <span class="step-count" aria-label="Step 1 of 2">01 <span>/ 02</span></span>
         </div>
 
-        <label class="dropzone" id="dropzone" for="audio-file">
-          <input
-            id="audio-file"
-            class="visually-hidden"
-            type="file"
-            accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.aiff,.wma"
-            aria-describedby="file-guidance upload-status"
-          >
+        <button class="dropzone" id="choose-audio" type="button" aria-describedby="file-guidance upload-status">
           <span class="upload-icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none">
               <path d="M24 31V9m0 0-8 8m8-8 8 8M10 28v9a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-          <span class="dropzone-title">Drop your audio file here</span>
-          <span class="dropzone-hint">or <span class="browse-link">browse files</span> on your device</span>
-          <span class="file-types" id="file-guidance">MP3, WAV, FLAC, M4A and more</span>
-        </label>
+          <span class="dropzone-title">Choose an audio file</span>
+          <span class="dropzone-hint">Open the file picker to browse your device</span>
+          <span class="file-types" id="file-guidance">MP3, WAV, FLAC, M4A, OGG and more</span>
+        </button>
 
         <div class="selected-file" id="selected-file" hidden>
           <div class="file-art" aria-hidden="true">
@@ -91,7 +82,7 @@
             <path d="M8 1.5 14 4v4.4c0 3.1-2.5 5.4-6 6.1-3.5-.7-6-3-6-6.1V4l6-2.5Z" stroke="currentColor" stroke-width="1.3"/>
             <path d="m5.5 7.8 1.7 1.7 3.4-3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span id="status-message">Your file stays on this device</span>
+          <span id="status-message">Audio stays on this device</span>
         </p>
       </section>
 
@@ -108,7 +99,7 @@
 
     <footer class="footer">
       <span>Made for curious musicians.</span>
-      <span class="footer-note"><span class="status-dot"></span> Local preview · No account needed</span>
+      <span class="footer-note"><span class="status-dot"></span> Desktop app · Local audio</span>
     </footer>
   </body>
 </html>

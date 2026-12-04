@@ -1,10 +1,33 @@
 # Music Trainer Pro
 
-Music Trainer Pro is a music-practice app for learners of instruments such as guitar and piano. The goal is to let users choose a song from their device, separate it into instrument stems, and practice along with the parts they want to learn.
+Music Trainer Pro is a cross-platform desktop music-practice app for learners of instruments such as guitar and piano. The goal is to let users choose a song from their device, separate it into instrument stems, and practice along with the parts they want to learn.
 
 ## Current feature
 
-The first feature is a browser-based local audio picker. Open `index.html` in a modern browser, choose or drop one audio file, and preview it. The selected file is read locally by the browser; this prototype does not upload it to a server or separate stems yet.
+The first feature is an Electron desktop shell with a native audio file picker and local audio preview. No browser or web server is required. Audio stays on the device; stem separation is not implemented yet.
+
+## Run the desktop app
+
+Install Node.js 20 or newer, then run:
+
+```sh
+npm install
+npm start
+```
+
+To package the app for the current operating system:
+
+```sh
+npm run package
+```
+
+To build a distributable installer:
+
+```sh
+npm run make
+```
+
+Build output is written to `dist/`.
 
 ## Branch workflow
 

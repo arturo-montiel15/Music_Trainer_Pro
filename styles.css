@@ -43,7 +43,6 @@ input {
   align-items: center;
   gap: 10px;
   color: inherit;
-  text-decoration: none;
 }
 
 .brand-mark {
@@ -192,39 +191,38 @@ h2 {
 }
 
 .dropzone {
+  width: 100%;
   min-height: 216px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 24px 18px;
+  color: inherit;
+  font: inherit;
   border: 1px dashed #c9cdbd;
   border-radius: 11px;
   background: #fbfcf8;
   cursor: pointer;
   text-align: center;
   transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
+  appearance: none;
 }
 
 .dropzone:hover,
-.dropzone:focus-within,
-.dropzone.is-dragging {
+.dropzone:focus-visible {
   border-color: #9eb84d;
   background: #f7faed;
 }
 
-.dropzone.is-dragging {
-  transform: scale(1.006);
+.dropzone:focus-visible {
+  outline: 3px solid rgba(158, 184, 77, .35);
+  outline-offset: 3px;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
+.dropzone:disabled {
+  cursor: not-allowed;
+  opacity: .65;
 }
 
 .upload-icon {
@@ -258,8 +256,6 @@ h2 {
 .browse-link {
   color: #698323;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .file-types {
