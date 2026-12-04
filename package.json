@@ -13,8 +13,8 @@
     "make": "electron-builder"
   },
   "devDependencies": {
-    "electron": "^39.0.0",
-    "electron-builder": "^26.0.0"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.musictrainerpro.desktop",
@@ -39,5 +39,8 @@
     "linux": {
       "target": "AppImage"
     }
+  },
+  "allowScripts": {
+    "electron@45.6.1": true
   }
 }
