@@ -62,6 +62,9 @@
     "win": {
       "target": "nsis"
     },
+    "nsis": {
+      "include": "packaging/windows-installer.nsh"
+    },
     "mac": {
       "target": "dmg"
     },

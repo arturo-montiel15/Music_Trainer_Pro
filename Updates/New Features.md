@@ -2,7 +2,16 @@
 
 ## Implement
 
-No pending items.
+- Add stop botton to play stem section, will be available, play and stop bottons for that reproduction section. 
+- Into Practice section add the ability to change the instrument the user is practicing on.
+try to identify if the uploaded file is a duplicated file just after the file is selected from the local folder.
+- add a botton to mute all or unmute all stems.
+- in original audio, show the given name by the user once the file is uploaded and just add as additional information the original file name.
+- add a pop up message to advide the user once a file is converted.
+- Add the estimated porcentage the stem play audio is reproduced. 
+- playback tempo can be modified by bpm or porcentage, bpm could be changed one by one bpm, porcentage can be changed by one point each as well, match the bpm and porcentage to the same playback speed.
+- Ask the user if he wants to create a desktop shortcut, and create it if the user allows to create it.
+
 
 ## Completed
 
