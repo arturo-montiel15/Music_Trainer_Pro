@@ -10,127 +10,506 @@
     >
     <meta
       name="description"
-      content="Choose a song from your device and get ready to practice with Music Trainer Pro."
+      content="Practice with locally separated instrument stems in Music Trainer Pro."
     >
     <title>Music Trainer Pro — Practice your part</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
+    <svg class="instrument-icon-definitions" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="instrument-icon-vocals" viewBox="0 0 64 64">
+        <rect x="24" y="7" width="16" height="32" rx="8"></rect>
+        <path d="M17 29a15 15 0 0 0 30 0M32 44v11M23 55h18"></path>
+      </symbol>
+      <symbol id="instrument-icon-drums" viewBox="0 0 64 64">
+        <ellipse cx="32" cy="39" rx="21" ry="9"></ellipse>
+        <path d="M11 39v9c0 5 9 9 21 9s21-4 21-9v-9M19 26l12 10M45 25 34 36M14 25l12 6M50 24l-8 7"></path>
+        <circle cx="18" cy="22" r="5"></circle>
+        <circle cx="47" cy="21" r="5"></circle>
+      </symbol>
+      <symbol id="instrument-icon-bass" viewBox="0 0 64 64">
+        <path d="M30 8v24c-7-5-16-2-19 5-3 6 0 14 7 17 7 3 15-1 16-9V8zM27 12l22 41M31 11l22 41M23 13l22 41M35 10l21 39"></path>
+        <circle cx="25" cy="43" r="2"></circle>
+        <circle cx="31" cy="46" r="2"></circle>
+      </symbol>
+      <symbol id="instrument-icon-guitar" viewBox="0 0 64 64">
+        <path d="M30 8v22c-6-5-15-3-18 4-4 7-1 15 6 18 7 3 15-1 16-9V8l20 43M26 11l23 41M22 13l22 40M34 9l21 39"></path>
+        <circle cx="24" cy="41" r="2"></circle>
+        <circle cx="31" cy="44" r="2"></circle>
+      </symbol>
+      <symbol id="instrument-icon-piano" viewBox="0 0 64 64">
+        <rect x="8" y="15" width="48" height="35" rx="4"></rect>
+        <path d="M17 16v22M26 16v22M35 16v22M44 16v22M17 38v11M26 38v11M35 38v11M44 38v11"></path>
+        <path d="M22 16v13M31 16v13M40 16v13M49 16v13"></path>
+      </symbol>
+      <symbol id="instrument-icon-other" viewBox="0 0 64 64">
+        <path d="M14 39V25M25 48V16M36 42V22M47 51V13M57 37V27"></path>
+        <circle cx="14" cy="21" r="4"></circle>
+        <circle cx="25" cy="12" r="4"></circle>
+        <circle cx="36" cy="18" r="4"></circle>
+        <circle cx="47" cy="9" r="4"></circle>
+        <circle cx="57" cy="23" r="4"></circle>
+      </symbol>
+    </svg>
     <header class="topbar">
-      <div class="brand" aria-label="Music Trainer Pro">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <path d="M19.7 5.2v15.3a5.2 5.2 0 1 1-2.7-4.6V9l10-2.2v11.2a5.2 5.2 0 1 1-2.7-4.6V3.8L19.7 5.2Z" fill="currentColor"/>
-          </svg>
-        </span>
+      <a class="brand" href="#" data-tab-link="start" aria-label="Music Trainer Pro home">
+        <span class="brand-mark" aria-hidden="true">♪</span>
         <span class="brand-name">music trainer<span>pro</span></span>
-      </div>
-      <div class="topbar-note"><span class="status-dot"></span> Your practice starts here</div>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Main navigation">
+        <button class="tab-button is-active" id="tab-start" type="button" role="tab" aria-selected="true" aria-controls="panel-start" data-tab="start">Start</button>
+        <button class="tab-button" id="tab-practice" type="button" role="tab" aria-selected="false" aria-controls="panel-practice" data-tab="practice" aria-disabled="true" aria-describedby="practice-tab-tooltip">
+          Practice
+          <span class="tab-tooltip" id="practice-tab-tooltip" role="tooltip">Convert a song first, or open saved stems from your Library, to unlock Practice.</span>
+        </button>
+        <button class="tab-button" id="tab-convert" type="button" role="tab" aria-selected="false" aria-controls="panel-convert" data-tab="convert">Convert</button>
+        <button class="tab-button" id="tab-library" type="button" role="tab" aria-selected="false" aria-controls="panel-library" data-tab="library">Library</button>
+        <button class="tab-button" id="tab-metrics" type="button" role="tab" aria-selected="false" aria-controls="panel-metrics" data-tab="metrics">Metrics</button>
+        <button class="tab-button" id="tab-tools" type="button" role="tab" aria-selected="false" aria-controls="panel-tools" data-tab="tools">Tools</button>
+      </nav>
+      <p class="practice-tab-status" id="practice-tab-status" role="status" aria-live="polite" hidden></p>
+      <div class="topbar-note"><span class="status-dot"></span> Local practice space</div>
     </header>
 
     <main>
-      <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR DESKTOP PRACTICE SPACE</p>
-        <h1 id="page-title">Learn the parts.<br><span>Play the song.</span></h1>
-        <p class="intro-copy">
-          Bring in a song from your device. Find your sound, focus on your instrument,
-          and make every practice session count.
-        </p>
-      </section>
-
-      <section class="upload-card" aria-labelledby="upload-title">
-        <div class="card-heading">
-          <div>
-            <p class="step-label">YOUR MUSIC, YOUR SESSION</p>
-            <h2 id="upload-title">Choose a song to get started</h2>
-          </div>
-          <span class="step-count" aria-label="Step 1 of 2">01 <span>/ 02</span></span>
-        </div>
-
-        <button class="dropzone" id="choose-audio" type="button" aria-describedby="file-guidance upload-status">
-          <span class="upload-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none">
-              <path d="M24 31V9m0 0-8 8m8-8 8 8M10 28v9a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </span>
-          <span class="dropzone-title">Choose an audio file</span>
-          <span class="dropzone-hint">Open the file picker to browse your device</span>
-          <span class="file-types" id="file-guidance">MP3, WAV, FLAC, M4A, OGG and more</span>
-        </button>
-
-        <div class="selected-file" id="selected-file" hidden>
-          <div class="file-art" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M9 18V5l12-2v13M9 18c0 1.1-1.6 2-3.5 2S2 19.1 2 18s1.6-2 3.5-2S9 16.9 9 18Zm12-2c0 1.1-1.6 2-3.5 2S14 17.1 14 16s1.6-2 3.5-2 3.5.9 3.5 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="file-info">
-            <span class="file-name" id="file-name"></span>
-            <span class="file-size" id="file-size"></span>
-          </div>
-          <button class="remove-file" id="remove-file" type="button" aria-label="Remove selected audio file">
-            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </button>
-        </div>
-
-        <audio id="audio-preview" controls hidden></audio>
-        <div class="separation-action" id="separation-action" hidden>
-          <button class="separate-button" id="separate-audio" type="button" disabled>
-            Separate into six stems · Demucs
-          </button>
-          <button class="alternate-separator-button" id="compare-mdx" type="button" disabled>
-            Compare vocals/instrumental · MDX-Net
-          </button>
-          <progress class="separation-progress" id="separation-progress" max="100" value="0" hidden></progress>
-          <p class="separation-status" id="separation-status" role="status" aria-live="polite">
-            Separate locally into vocals, drums, bass, guitar, piano, and other.
+      <section class="tab-panel is-active" id="panel-start" role="tabpanel" aria-labelledby="tab-start" data-panel="start">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR DESKTOP PRACTICE SPACE</p>
+          <h1>Learn the parts.<br><span>Play the song.</span></h1>
+          <p class="intro-copy">
+            Separate a song into instrument stems, slow it down, and focus on the parts you want to learn.
+            Your audio and practice reports stay on this device.
           </p>
+          <div class="start-instrument-banner" role="status" aria-live="polite">
+            <svg class="instrument-art" aria-hidden="true" focusable="false" viewBox="0 0 64 64">
+              <use id="start-instrument-icon" href="#instrument-icon-vocals"></use>
+            </svg>
+            <div class="instrument-banner-copy">
+              <span>Current instrument</span>
+              <strong id="start-instrument-label">Vocals</strong>
+            </div>
+          </div>
         </div>
 
-        <section class="stems-panel" id="stems-panel" aria-labelledby="stems-title" hidden>
-          <div class="stems-heading">
+        <section class="dashboard-section" aria-labelledby="start-dashboard-title">
+          <div class="dashboard-heading">
             <div>
-              <p class="step-label">YOUR MIX, YOUR WAY</p>
-              <h2 id="stems-title">Separated audio</h2>
+              <p class="step-label">YOUR PRACTICE</p>
+              <h2 id="start-dashboard-title">Practice dashboard</h2>
+              <p class="dashboard-instrument" id="dashboard-instrument">Choose an instrument to see your progress.</p>
             </div>
-            <span class="stem-count" id="stem-count"></span>
+            <div class="dashboard-actions">
+              <button class="secondary-button" id="change-instrument" type="button">Change instrument</button>
+              <button class="secondary-button" id="customize-dashboard" type="button">Customize</button>
+            </div>
           </div>
-          <div class="stem-player">
-            <button class="play-stems" id="play-stems" type="button" disabled aria-label="Play all stems">Play</button>
-            <span class="playback-time" id="playback-time">0:00</span>
-            <input id="playback-seek" type="range" min="0" max="1000" value="0" aria-label="Seek through stems" disabled>
-            <span class="playback-time" id="playback-duration">0:00</span>
+          <div class="dashboard-grid" id="dashboard-grid" aria-live="polite">
+            <p class="library-empty">Loading your practice dashboard…</p>
           </div>
-          <div class="stems-list" id="stems-list"></div>
-          <p class="stems-note">Demucs guitar and piano stems are experimental and may contain bleed. MDX-Net provides vocals and instrumental stems.</p>
+          <p class="dashboard-status" id="dashboard-status" role="status" aria-live="polite"></p>
         </section>
 
-        <p class="upload-status" id="upload-status" role="status" aria-live="polite">
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 1.5 14 4v4.4c0 3.1-2.5 5.4-6 6.1-3.5-.7-6-3-6-6.1V4l6-2.5Z" stroke="currentColor" stroke-width="1.3"/>
-            <path d="m5.5 7.8 1.7 1.7 3.4-3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span id="status-message">Audio stays on this device</span>
-        </p>
+        <section class="info-card" aria-labelledby="about-title">
+          <p class="step-label">ABOUT THIS APP</p>
+          <h2 id="about-title">A practice tool for curious musicians</h2>
+          <p>Music Trainer Pro is for learning and practicing. You are responsible for ensuring that you have the right to use and process any audio you import. The app does not grant rights to copyrighted music.</p>
+          <p class="app-meta">Version <span id="app-version">…</span> · © <span id="copyright-year"></span> Arturo Montiel</p>
+          <div class="feedback-actions">
+            <button class="secondary-button" id="send-feedback" type="button">Send feedback</button>
+            <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
       </section>
 
-      <section class="next-step" aria-label="About stem separation">
-        <span class="next-step-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M4 8h2m3 0h11M4 16h8m3 0h5M8 5v6m4 2v6m4-12v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span><strong>Practice every part of your song</strong><br>Separate vocals, drums, bass, guitar, piano, and other instruments locally.</span>
-        <span class="coming-soon">6 STEMS</span>
+      <section class="tab-panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" data-panel="convert" hidden>
+        <div class="page-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> CONVERT</p>
+          <h1>Separate your song.</h1>
+          <p class="intro-copy">Locally separate vocals, drums, bass, guitar, piano, and other. The first run downloads the model.</p>
+        </div>
+
+        <section class="upload-card" aria-labelledby="upload-title">
+          <div class="card-heading">
+            <div>
+              <p class="step-label">YOUR MUSIC, YOUR SESSION</p>
+              <h2 id="upload-title">Choose a song to get started</h2>
+              <p class="upload-status" id="upload-status" role="status" aria-live="polite">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="status-message">Audio stays on this device</span>
+              </p>
+            </div>
+          </div>
+
+          <button class="dropzone" id="choose-audio" type="button" aria-describedby="file-guidance upload-status">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <span class="dropzone-title">Choose an audio file</span>
+            <span class="dropzone-hint">Open the file picker to browse your device</span>
+            <span class="file-types" id="file-guidance">MP3, WAV, FLAC, M4A, OGG and more</span>
+          </button>
+
+          <div class="selected-file" id="selected-file" hidden>
+            <div class="file-art" aria-hidden="true">♫</div>
+            <div class="file-info">
+              <span class="file-name" id="file-name"></span>
+              <span class="file-size" id="file-size"></span>
+            </div>
+            <button class="remove-file" id="remove-file" type="button" aria-label="Remove selected audio file">×</button>
+          </div>
+
+          <div class="separation-action" id="separation-action" hidden>
+            <button class="primary-button separate-button" id="separate-audio" type="button" disabled>
+              Convert to six stems
+            </button>
+            <progress class="separation-progress" id="separation-progress" max="100" value="0" hidden></progress>
+            <p class="separation-status" id="separation-status" role="status" aria-live="polite">
+              Choose a song to begin.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <dialog class="onboarding-dialog" id="welcome-dialog" aria-labelledby="welcome-title">
+        <form id="welcome-form">
+          <p class="step-label">WELCOME TO MUSIC TRAINER PRO</p>
+          <h2 id="welcome-title">Your practice space, at a glance.</h2>
+          <div class="onboarding-tabs" id="onboarding-tabs">
+            <article><strong>Start</strong><span>Your selected instrument and personal practice dashboard.</span></article>
+            <article><strong>Convert</strong><span>Choose audio and separate it locally into six stems.</span></article>
+            <article><strong>Practice</strong><span>Play the original or stems, adjust levels and tempo, and use the metronome.</span></article>
+            <article><strong>Library</strong><span>Open your saved songs and choose where they are stored.</span></article>
+            <article><strong>Metrics</strong><span>Review audible and muted practice time by song, stem, and period.</span></article>
+            <article><strong>Tools</strong><span>Use the standalone metronome and other practice utilities.</span></article>
+          </div>
+          <label class="dialog-field" for="welcome-instrument">
+            Which instrument will you practice?
+            <select id="welcome-instrument" required>
+              <option value="vocals">Vocals</option>
+              <option value="drums">Drums</option>
+              <option value="bass">Bass</option>
+              <option value="guitar">Guitar</option>
+              <option value="piano">Piano</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label class="dialog-save-option">
+            <input id="welcome-default-instrument" type="checkbox">
+            <span>Make this my default instrument at startup</span>
+          </label>
+          <p class="conversion-dialog-status" id="welcome-status" role="status" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button class="primary-button" type="submit">Start practicing</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="onboarding-dialog" id="instrument-dialog" aria-labelledby="instrument-dialog-title">
+        <form id="instrument-form">
+          <p class="step-label">PRACTICE PROFILE</p>
+          <h2 id="instrument-dialog-title">Choose your instrument.</h2>
+          <label class="dialog-field" for="instrument-choice">
+            Instrument
+            <select id="instrument-choice" required>
+              <option value="vocals">Vocals</option>
+              <option value="drums">Drums</option>
+              <option value="bass">Bass</option>
+              <option value="guitar">Guitar</option>
+              <option value="piano">Piano</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <p class="conversion-dialog-status" id="instrument-status" role="status" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button class="primary-button" type="submit">Use this instrument</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="onboarding-dialog" id="default-instrument-dialog" aria-labelledby="default-instrument-title">
+        <form method="dialog">
+          <p class="step-label">PRACTICE PROFILE</p>
+          <h2 id="default-instrument-title">Set your default instrument?</h2>
+          <p class="conversion-dialog-copy" id="default-instrument-question"></p>
+          <div class="dialog-actions">
+            <button class="secondary-button" type="submit" value="no">No</button>
+            <button class="primary-button" type="submit" value="yes">Yes</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="onboarding-dialog" id="dashboard-dialog" aria-labelledby="dashboard-dialog-title">
+        <form id="dashboard-form">
+          <p class="step-label">START TAB</p>
+          <h2 id="dashboard-dialog-title">Customize your dashboard.</h2>
+          <p class="conversion-dialog-copy">Choose the modules you want to see. Select at least one.</p>
+          <button class="secondary-button dashboard-select-all" id="select-all-dashboard" type="button">Select all</button>
+          <div class="dashboard-choices" id="dashboard-choices"></div>
+          <p class="conversion-dialog-status" id="dashboard-config-status" role="status" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button class="secondary-button" id="cancel-dashboard" type="button">Cancel</button>
+            <button class="primary-button" type="submit">Save dashboard</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="onboarding-dialog" id="feedback-dialog" aria-labelledby="feedback-dialog-title">
+        <form id="feedback-form">
+          <p class="step-label">HELP IMPROVE MUSIC TRAINER PRO</p>
+          <h2 id="feedback-dialog-title">Send feedback.</h2>
+          <label class="dialog-field" for="feedback-category">
+            Feedback type
+            <select id="feedback-category">
+              <option value="bug">Bug</option>
+              <option value="comment">Comment</option>
+              <option value="feature">New Feature Request</option>
+            </select>
+          </label>
+          <label class="dialog-field" for="feedback-subject">
+            Subject
+            <input id="feedback-subject" type="text" maxlength="180" required>
+          </label>
+          <label class="dialog-field" for="feedback-message">
+            Message
+            <textarea id="feedback-message" rows="6" maxlength="5000" required></textarea>
+          </label>
+          <p class="conversion-dialog-copy">Your default mail app will open with a draft. Review it and send it from your email app.</p>
+          <p class="conversion-dialog-status" id="feedback-dialog-status" role="status" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button class="secondary-button" id="cancel-feedback" type="button">Cancel</button>
+            <button class="primary-button" type="submit">Open email draft</button>
+          </div>
+        </form>
+      </dialog>
+
+      <dialog class="conversion-dialog" id="conversion-dialog" aria-labelledby="conversion-dialog-title">
+        <form id="conversion-form">
+          <p class="step-label">CONVERSION DETAILS</p>
+          <h2 id="conversion-dialog-title">Review your song.</h2>
+          <p class="conversion-dialog-copy">Check the audio details and choose whether to save the original and stems.</p>
+          <label class="dialog-field" for="conversion-location">
+            Local folder
+            <span class="dialog-location-row">
+              <input id="conversion-location" type="text" readonly>
+              <button class="secondary-button" id="choose-conversion-folder" type="button">Choose folder</button>
+            </span>
+          </label>
+          <label class="dialog-field" for="conversion-title">
+            Title
+            <input id="conversion-title" name="title" type="text" maxlength="256" required>
+          </label>
+          <label class="dialog-field" for="conversion-artist">
+            Artist
+            <input id="conversion-artist" name="artist" type="text" maxlength="256">
+          </label>
+          <label class="dialog-field" for="conversion-album">
+            Album
+            <input id="conversion-album" name="album" type="text" maxlength="256">
+          </label>
+          <label class="dialog-field" for="conversion-genre">
+            Genre
+            <input id="conversion-genre" name="genre" type="text" maxlength="256">
+          </label>
+          <label class="dialog-save-option">
+            <input id="conversion-save" type="checkbox" checked>
+            <span>Save this song? Store the original audio and stems in the selected folder.</span>
+          </label>
+          <p class="conversion-dialog-status" id="conversion-dialog-status" role="status" aria-live="polite"></p>
+          <div class="dialog-actions">
+            <button class="secondary-button" id="cancel-conversion" type="button">Cancel</button>
+            <button class="primary-button" type="submit">Continue</button>
+          </div>
+        </form>
+      </dialog>
+
+      <section class="tab-panel" id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" data-panel="practice" hidden>
+        <div class="page-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> PRACTICE</p>
+          <h1>Play your parts.</h1>
+          <p class="intro-copy">Listen to the original, set the master mix volume, adjust individual stems, and practice along with a metronome.</p>
+          <div class="practice-instrument-banner" role="status" aria-live="polite">
+            <svg class="instrument-art" aria-hidden="true" focusable="false" viewBox="0 0 64 64">
+              <use id="practice-instrument-icon" href="#instrument-icon-vocals"></use>
+            </svg>
+            <p class="dashboard-instrument" id="practice-instrument"></p>
+          </div>
+        </div>
+        <section class="audio-device-card" aria-labelledby="audio-devices-title" hidden>
+          <div class="audio-device-heading">
+            <div>
+              <p class="step-label">AUDIO INTERFACE</p>
+              <h2 id="audio-devices-title">Audio devices</h2>
+              <p class="audio-device-copy">Route playback to your system output, USB interface, or iRig. Live input is monitored locally only; it is never recorded or played back through the speakers.</p>
+            </div>
+            <button class="secondary-button" id="refresh-audio-devices" type="button">Refresh devices</button>
+          </div>
+          <div class="audio-device-grid">
+            <label class="audio-device-field" for="audio-output-device">
+              Playback output
+              <select id="audio-output-device">
+                <option value="">System default output</option>
+              </select>
+            </label>
+            <label class="audio-device-field" for="audio-input-device">
+              Live input
+              <select id="audio-input-device">
+                <option value="">System default input</option>
+              </select>
+            </label>
+          </div>
+          <div class="input-monitor-controls">
+            <button class="secondary-button" id="start-input-monitor" type="button">Start input monitor</button>
+            <button class="secondary-button" id="stop-input-monitor" type="button" hidden>Stop input monitor</button>
+            <label class="input-level-control" for="input-level">
+              Input level
+              <meter id="input-level" min="0" max="1" low="0.2" high="0.85" optimum="0.35" value="0">0%</meter>
+            </label>
+          </div>
+          <p class="input-clip-status" id="input-clip-status" hidden>Clipping detected — lower the instrument or interface input level.</p>
+          <p class="audio-device-status" id="audio-device-status" role="status" aria-live="polite"></p>
+          <p class="input-monitor-status" id="input-monitor-status" role="status" aria-live="polite"></p>
+        </section>
+        <p class="library-empty" id="practice-empty">
+          Convert a song or open saved stems from your Library to start practicing.
+        </p>
+        <section class="practice-card" id="practice-audio-card" aria-labelledby="practice-track-name" hidden>
+          <div class="practice-original">
+            <p class="step-label">ORIGINAL AUDIO</p>
+            <h2 id="practice-track-name"></h2>
+            <audio id="audio-preview" controls hidden></audio>
+            <p class="bpm-hint" id="original-bpm-message"></p>
+            <p class="practice-status" id="practice-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <section class="stems-panel" id="stems-panel" aria-labelledby="stems-title" hidden>
+            <div class="stems-heading">
+              <div>
+                <p class="step-label">YOUR MIX, YOUR WAY</p>
+                <h2 id="stems-title">Separated audio</h2>
+              </div>
+              <span class="stem-count" id="stem-count"></span>
+            </div>
+            <label class="range-control master-control" for="master-volume">
+              Master volume <output id="master-volume-value">100%</output>
+              <input id="master-volume" type="range" min="0" max="1" step="0.01" value="1">
+            </label>
+            <p class="volume-limit-note">System volume sets the app's maximum loudness. Master and stem controls only reduce levels; raise your system volume for louder playback.</p>
+            <div class="stem-player">
+              <button class="play-stems" id="play-stems" type="button" disabled aria-label="Play all stems">Play stems</button>
+              <span class="playback-time" id="playback-time">0:00</span>
+              <input id="playback-seek" type="range" min="0" max="1000" value="0" aria-label="Seek through stems" disabled>
+              <span class="playback-time" id="playback-duration">0:00</span>
+            </div>
+            <div class="practice-controls">
+              <div class="practice-control-row">
+                <button class="metronome-button" id="metronome-toggle" type="button" aria-pressed="false" disabled>Start metronome</button>
+                <div class="practice-metronome-tempo">
+                  <span class="speed-label">Metronome tempo</span>
+                  <button class="small-control" id="practice-metronome-down" type="button" aria-label="Decrease metronome tempo by 1 BPM" disabled>−</button>
+                  <output id="practice-metronome-bpm" class="playback-tempo">120 BPM</output>
+                  <button class="small-control" id="practice-metronome-up" type="button" aria-label="Increase metronome tempo by 1 BPM" disabled>+</button>
+                  <span id="practice-metronome-ratio" class="metronome-ratio" aria-live="polite">About 100% of the current playback tempo</span>
+                </div>
+                <label class="range-control metronome-control" for="metronome-volume">
+                  Metronome volume <output id="metronome-volume-value">50%</output>
+                  <input id="metronome-volume" type="range" min="0" max="1" step="0.01" value="0.5">
+                </label>
+              </div>
+              <div class="practice-control-row speed-row">
+                <span class="speed-label">Playback tempo</span>
+                <output id="playback-speed-bpm" class="playback-tempo">120 BPM</output>
+                <button class="small-control" id="speed-down" type="button" aria-label="Slow playback down">−</button>
+                <button class="small-control" id="speed-up" type="button" aria-label="Speed playback up">+</button>
+                <button class="secondary-button speed-reset" id="speed-reset" type="button">Original speed</button>
+              </div>
+            </div>
+            <div class="stems-list" id="stems-list"></div>
+            <div class="match-stems-footer">
+              <p>Set each stem slider to the current Master volume value.</p>
+              <button class="secondary-button match-stems-button" id="match-stems-master" type="button" aria-label="Set every stem slider to the Master volume value">Match stems to Master</button>
+            </div>
+            <p class="stems-note">Guitar and piano stems are experimental and may contain bleed. Muted stem time is tracked in Metrics.</p>
+          </section>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library" data-panel="library" hidden>
+        <div class="page-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> LIBRARY</p>
+          <h1>Your saved songs.</h1>
+          <p class="intro-copy">Original audio and separated stems are copied to the selected local folder.</p>
+        </div>
+        <section class="info-card library-settings" aria-labelledby="library-folder-title">
+          <div>
+            <p class="step-label">LOCAL STORAGE</p>
+            <h2 id="library-folder-title">Default save location</h2>
+            <p class="folder-path" id="library-path">Loading library location…</p>
+          </div>
+          <div class="button-row">
+            <button class="secondary-button" id="change-library-folder" type="button">Choose default folder</button>
+            <button class="secondary-button" id="open-library-folder" type="button">Open folder</button>
+          </div>
+          <p class="library-status" id="library-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="library-card" aria-labelledby="library-list-title">
+          <div class="card-heading">
+            <div>
+              <p class="step-label">SAVED LOCALLY</p>
+              <h2 id="library-list-title">Your songs</h2>
+            </div>
+            <button class="secondary-button" id="refresh-library" type="button">Refresh</button>
+          </div>
+          <div class="library-list" id="library-list"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" id="panel-metrics" role="tabpanel" aria-labelledby="tab-metrics" data-panel="metrics" hidden>
+        <div class="page-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> METRICS</p>
+          <h1>Your practice, measured.</h1>
+          <p class="intro-copy">Time is counted only while separated stems are playing. For each song and stem, audible and muted playback are tracked separately.</p>
+        </div>
+        <label class="metrics-instrument-filter" for="metrics-instrument">
+          Show reports for
+          <select id="metrics-instrument">
+            <option value="all">All instruments</option>
+            <option value="vocals">Vocals</option>
+            <option value="drums">Drums</option>
+            <option value="bass">Bass</option>
+            <option value="guitar">Guitar</option>
+            <option value="piano">Piano</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <div class="metrics-reports" id="metrics-reports" aria-live="polite"></div>
+        <p class="metrics-note" id="metrics-note">Reports are stored locally on this device.</p>
+      </section>
+
+      <section class="tab-panel" id="panel-tools" role="tabpanel" aria-labelledby="tab-tools" data-panel="tools" hidden>
+        <div class="page-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> TOOLS</p>
+          <h1>Practice tools.</h1>
+          <p class="intro-copy">Use the standalone metronome independently, or follow a song's analyzed beat grid in Practice.</p>
+        </div>
+        <section class="info-card tools-card" aria-labelledby="tools-metronome-title">
+          <p class="step-label">STANDALONE METRONOME</p>
+          <h2 id="tools-metronome-title">Set a steady pulse.</h2>
+          <p>Choose a tempo and start the metronome without playing a song.</p>
+          <label class="tools-tempo-control" for="tools-metronome-bpm">
+            Tempo (BPM)
+            <input id="tools-metronome-bpm" type="number" min="40" max="240" step="1" value="120">
+          </label>
+          <label class="range-control" for="tools-metronome-volume">
+            Metronome volume <output id="tools-metronome-volume-value">50%</output>
+            <input id="tools-metronome-volume" type="range" min="0" max="1" step="0.01" value="0.5">
+          </label>
+          <button class="metronome-button" id="tools-metronome-toggle" type="button" aria-pressed="false">Start metronome</button>
+          <p class="tools-metronome-status" id="tools-metronome-status" role="status" aria-live="polite"></p>
+        </section>
       </section>
     </main>
 
     <footer class="footer">
       <span>Made for curious musicians.</span>
-      <span class="footer-note"><span class="status-dot"></span> Desktop app · Local audio</span>
     </footer>
   </body>
 </html>
