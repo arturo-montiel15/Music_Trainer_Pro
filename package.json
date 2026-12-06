@@ -1,0 +1,77 @@
+{
+  "name": "music-trainer-pro",
+  "version": "1.0.0",
+  "description": "A desktop app for practicing music with instrument stems",
+  "author": "Arturo Montiel",
+  "main": "main.cjs",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "minimatch@>=7": "11.0.10",
+    "tar": "8.1.2"
+  },
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-builder --dir",
+    "make": "electron-builder",
+    "make:bundle": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File make-windows-bundle.ps1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.3.0",
+    "ffprobe-static": "3.1.0"
+  },
+  "build": {
+    "appId": "com.musictrainerpro.desktop",
+    "productName": "Music Trainer Pro",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**",
+      "node_modules/ffprobe-static/**"
+    ],
+    "files": [
+      "app.js",
+      "feedback-config.cjs",
+      "index.html",
+      "main.cjs",
+      "preload.cjs",
+      "styles.css"
+    ],
+    "extraResources": [
+      {
+        "from": "beat_tracker.py",
+        "to": "beat_tracker.py"
+      },
+      {
+        "from": "setup-stems.bat",
+        "to": "setup-stems.bat"
+      },
+      {
+        "from": "requirements-stems.txt",
+        "to": "requirements-stems.txt"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "allowScripts": {
+    "electron@45.6.1": true,
+    "electron-winstaller@5.4.0": true,
+    "ffmpeg-static@5.3.0": true
+  }
+}
