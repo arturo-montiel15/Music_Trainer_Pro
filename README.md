@@ -20,7 +20,7 @@ Separation and tempo analysis run locally, so audio is not uploaded to an online
 
 Install Node.js 20 or newer and install the locked application dependencies once with `npm.cmd ci`. On Windows, double-click `start-app.bat` to launch the app; the launcher does not install application dependencies.
 
-To run it from a terminal:
+To install dependencies or launch from PowerShell:
 
 ```sh
 npm.cmd start
