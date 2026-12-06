@@ -2,7 +2,11 @@
 
 ## Pending
 
-No pending items.
+- Even the installation is new or remove previous data, metrics and default instrument is setted with previous information, need to make a clean install, taht measn that the startup message need to be displayed and the user need to select the default instrument, and no metricts need to be displayed.
+- Remove metronome tempo from separate audio section in practice tab, match the tempo with the general playback tempo.
+- Create a default folder in the same location that the application is installed when the installation is executed, but ask the user if they want to use the default location or a custom location.
+- Enable 3 options when the installer file is executed, Yes, No & cancel, where the Yes and No botton will remain the current behavior but the cancel botton cancel the installation.
+
 
 ## Completed
 
