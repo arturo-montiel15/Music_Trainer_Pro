@@ -4,13 +4,21 @@ Music Trainer Pro is a cross-platform desktop music-practice app for learners of
 
 ## Current features
 
-The Electron desktop app can open and preview a local audio file and use Demucs' experimental six-source model to separate vocals, drums, bass, guitar, piano, and other. The six stems can be played together, seeked together, and muted independently. Guitar and piano separation may contain bleed or artifacts.
+The Electron desktop app uses Demucs' experimental six-source model to separate a local audio file into vocals, drums, bass, guitar, piano, and other. The six stems can be played together, seeked together, muted independently, and adjusted with individual volume sliders. A Master volume control scales the complete mix, and "Match stems to Master" copies its current value to every stem slider. Playback speed can be adjusted for the original or stems. The Practice metronome follows the analyzed beat grid, including its initial offset and tempo changes, and pauses or re-aligns on seek and speed changes. Its separate ±1 BPM controls preserve playback phase alignment and show the adjusted tempo as an approximate percentage of the current playback tempo. Tools provides a standalone metronome with its own BPM and volume controls.
 
-An alternate MDX-Net model runs locally through ONNX Runtime and produces vocals/instrumental stems for comparison. These are alternate results, not a blend with the six Demucs stems. Models download the first time each is used.
+The app has Start, Practice, Convert, Library, Metrics, and Tools tabs, with a maximized window and a sticky header. A first-run welcome explains each tab and lets users select a practice instrument from the six Demucs outputs. Start and Practice prominently display the selected instrument with a locally embedded illustration. Start also has a customizable nine-module dashboard. New practice history is tracked per selected instrument, while Metrics can also show the all-instruments history.
+
+Before conversion, an editable details dialog reads available title, artist, album, and genre tags from the audio and lets users select a local folder and choose whether to save. Saved conversions keep the original audio and stems together. Unsaved conversions use temporary stem files that are removed when the app closes. After conversion, the selection and conversion details are cleared from Convert.
+
+The Start tab also includes a feedback form for bug reports, comments, and feature requests. It opens a prefilled draft in the system mail app and never sends automatically. To change the destination, edit `feedback-config.cjs`.
+
+The selected audio is checked against the local library using a SHA-256 hash before conversion, and the app warns when a matching file is already saved. During conversion, users can keep the saved copy or replace it; replacement removes old app-managed copies only after the new conversion succeeds. Practice reports show audible and muted time for each stem and song by week, month, and year.
+
+Separation and tempo analysis run locally, so audio is not uploaded to an online service. This avoids per-song service fees and keeps your audio on this device, but can take longer on slower computers. Demucs downloads its model the first time it is used. Guitar and piano stems are experimental and may contain bleed or artifacts.
 
 ## Run the desktop app
 
-Install Node.js 20 or newer and install the locked application dependencies once with `npm.cmd ci`. On Windows, double-click `start-app.bat` to launch the app; the launcher does not install dependencies.
+Install Node.js 20 or newer and install the locked application dependencies once with `npm.cmd ci`. On Windows, double-click `start-app.bat` to launch the app; the launcher does not install application dependencies.
 
 To run it from a terminal:
 
@@ -22,9 +30,9 @@ In Command Prompt, `npm start` works as well.
 
 ## Set up local stem separation
 
-On Windows, install Python 3.13, then run `setup-stems.bat` once to create a per-user environment and install Demucs, Audio Separator, ONNX Runtime, and the pinned PyTorch packages. This is separate from launching the app and may take some time. The first use of each model downloads its weights. For a packaged Windows app, the setup script, requirements file, and MDX helper are in its `resources` folder.
+The first time you convert a song, the app checks for Python 3.13 and the local audio libraries. If they are missing on Windows, it downloads a checksum-verified Python installer, creates a per-user environment, and installs the pinned libraries automatically. This one-time setup requires an internet connection and can take several minutes; the Demucs model is downloaded separately on first conversion. After setup, audio separation runs locally and is not uploaded. The Windows installer does not bundle these large dependencies.
 
-Python 3.13 is required for the Windows setup. Guitar and piano are experimental Demucs stems and may contain bleed or artifacts.
+Developers who prefer manual setup can install Python 3.13 and run `setup-stems.bat`. Guitar and piano are experimental Demucs stems and may contain bleed or artifacts.
 
 To package the app for the current operating system:
 

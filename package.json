@@ -35,6 +35,7 @@
     ],
     "files": [
       "app.js",
+      "feedback-config.cjs",
       "index.html",
       "main.cjs",
       "preload.cjs",
@@ -42,16 +43,16 @@
     ],
     "extraResources": [
       {
+        "from": "beat_tracker.py",
+        "to": "beat_tracker.py"
+      },
+      {
         "from": "setup-stems.bat",
         "to": "setup-stems.bat"
       },
       {
         "from": "requirements-stems.txt",
         "to": "requirements-stems.txt"
-      },
-      {
-        "from": "separate_mdx.py",
-        "to": "separate_mdx.py"
       }
     ],
     "directories": {

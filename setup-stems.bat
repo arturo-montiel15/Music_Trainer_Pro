@@ -53,7 +53,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-"%VENV_DIR%\Scripts\python.exe" -c "from audio_separator.separator import Separator; import demucs, onnxruntime, torch, torchaudio; print('Audio Separator, Demucs, ONNX Runtime, and Torch are ready.')"
+"%VENV_DIR%\Scripts\python.exe" -c "import demucs, torch, torchaudio; print('Demucs and Torch are ready.')"
 if errorlevel 1 (
   echo Stem separation verification failed. Run this setup again or check the error above.
   pause
