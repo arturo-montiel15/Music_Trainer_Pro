@@ -4,7 +4,7 @@ Music Trainer Pro is a cross-platform desktop music-practice app for learners of
 
 ## Download for Windows
 
-Download the latest Windows x64 installation bundle from [GitHub Releases](https://github.com/arturo-montiel15/Music_Trainer_Pro/releases/latest/download/Music%20Trainer%20Pro%201.0.0%20Windows%20x64%20Bundle.zip). Extract the ZIP and run the setup executable. Verify the installer using the SHA-256 checksum included in the bundle.
+Download the latest Windows x64 installation bundle from [GitHub Releases](https://github.com/arturo-montiel15/Music_Trainer_Pro/releases/latest/download/Music.Trainer.Pro.1.0.0.Windows.x64.Bundle.zip). Extract the ZIP and run the setup executable. Verify the installer using the SHA-256 checksum included in the bundle.
 
 If setup finds a previous installation or Music Trainer Pro data, it asks whether to clean it. Choosing **Yes** removes the app's settings, practice history, downloaded models and Python runtime, saved conversions/stems, and abandoned temporary conversion files. In custom library folders, only recognized Music Trainer Pro track folders are removed; unrelated files are preserved. Choosing **No** keeps app data and continues upgrading the installed program. Silent installs skip cleanup and preserve app data.
 
