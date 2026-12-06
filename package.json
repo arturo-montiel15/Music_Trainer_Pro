@@ -1,6 +1,6 @@
 {
   "name": "music-trainer-pro",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "A desktop app for practicing music with instrument stems",
   "author": "Arturo Montiel",
   "main": "main.cjs",
@@ -15,7 +15,8 @@
   "scripts": {
     "start": "electron .",
     "package": "electron-builder --dir",
-    "make": "electron-builder"
+    "make": "electron-builder",
+    "make:bundle": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File make-windows-bundle.ps1"
   },
   "devDependencies": {
     "electron": "^45.6.1",

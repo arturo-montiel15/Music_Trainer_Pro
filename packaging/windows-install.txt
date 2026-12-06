@@ -1,0 +1,14 @@
+Music Trainer Pro 1.0.0 — Windows x64 setup
+
+1. Extract this ZIP file on the destination Windows 10/11 x64 computer.
+2. Run "Music Trainer Pro Setup 1.0.0.exe" and follow the installer prompts.
+3. Keep an internet connection for the first conversion. The app automatically
+   installs its Python 3.13 runtime and pinned audio-separation packages, then
+   downloads the Demucs model. Initial setup can take several minutes.
+4. After setup and the model download finish, audio separation runs locally.
+
+This bundle includes the desktop installer, not an offline copy of Python,
+Demucs packages, or the model. The first conversion therefore requires
+internet access. Imported audio is not uploaded to an online separation service.
+
+Verify the installer using the SHA-256 value in SHA256SUMS.txt before running it.
