@@ -2,6 +2,14 @@
 
 Music Trainer Pro is a cross-platform desktop music-practice app for learners of instruments such as guitar and piano. The goal is to let users choose a song from their device, separate it into instrument stems, and practice along with the parts they want to learn.
 
+## Download for Windows
+
+Download the latest Windows x64 installation bundle from [GitHub Releases](https://github.com/arturo-montiel15/Music_Trainer_Pro/releases/latest/download/Music%20Trainer%20Pro%201.0.0%20Windows%20x64%20Bundle.zip). Extract the ZIP and run the setup executable. Verify the installer using the SHA-256 checksum included in the bundle.
+
+If setup finds a previous installation or Music Trainer Pro data, it asks whether to clean it. Choosing **Yes** removes the app's settings, practice history, downloaded models and Python runtime, saved conversions/stems, and abandoned temporary conversion files. In custom library folders, only recognized Music Trainer Pro track folders are removed; unrelated files are preserved. Choosing **No** keeps app data and continues upgrading the installed program. Silent installs skip cleanup and preserve app data.
+
+The bundle is an online setup, not an offline installer. An internet connection is needed the first time you convert a song so the app can install its Python runtime and audio packages and download the Demucs model.
+
 ## Current features
 
 The Electron desktop app uses Demucs' experimental six-source model to separate a local audio file into vocals, drums, bass, guitar, piano, and other. The six stems can be played together, seeked together, muted independently, and adjusted with individual volume sliders. A Master volume control scales the complete mix, and "Match stems to Master" copies its current value to every stem slider. Playback speed can be adjusted for the original or stems. The Practice metronome follows the analyzed beat grid, including its initial offset and tempo changes, and pauses or re-aligns on seek and speed changes. Its separate ±1 BPM controls preserve playback phase alignment and show the adjusted tempo as an approximate percentage of the current playback tempo. Tools provides a standalone metronome with its own BPM and volume controls.

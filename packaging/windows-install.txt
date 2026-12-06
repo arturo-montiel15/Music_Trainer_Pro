@@ -7,6 +7,13 @@ Music Trainer Pro 1.0.0 — Windows x64 setup
    downloads the Demucs model. Initial setup can take several minutes.
 4. After setup and the model download finish, audio separation runs locally.
 
+If setup detects an earlier Music Trainer Pro installation or data, it asks
+whether to clean it. Choosing Yes deletes app settings, practice history,
+downloaded models and Python runtime, saved app-managed conversions/stems, and
+abandoned temporary conversion files. In custom library folders, unrelated
+files and folders are preserved. Choosing No keeps app data and continues the
+upgrade. Silent installs preserve app data without displaying the prompt.
+
 This bundle includes the desktop installer, not an offline copy of Python,
 Demucs packages, or the model. The first conversion therefore requires
 internet access. Imported audio is not uploaded to an online separation service.
