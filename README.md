@@ -46,12 +46,20 @@ To build a distributable installer:
 npm.cmd run make
 ```
 
+To create a transportable Windows x64 bundle:
+
+```sh
+npm.cmd run make:bundle
+```
+
+The ZIP in `dist/` contains the Windows installer, installation instructions, and an installer SHA-256 checksum. This is the online-setup bundle: the destination computer needs internet access on first conversion so the app can install Python and the pinned audio packages and download the Demucs model. It is not a full offline installer.
+
 Build output is written to `dist/`.
 
 ## Branch workflow
 
-- `main` contains release-ready code and is the branch used for releases.
+- `master` contains release-ready code and is the branch used for releases.
 - `develop` is the integration branch for completed features and defect fixes.
 - Create a `feature/<short-name>` branch from `develop` for each feature. Use `fix/<short-name>` for a focused defect fix.
 - Open a pull request from the work branch into `develop`. Do not merge until the required approval is given.
-- Promote reviewed, release-ready changes from `develop` to `main` with a separate release pull request.
+- Promote reviewed, release-ready changes from `develop` to `master` with a separate release pull request.
